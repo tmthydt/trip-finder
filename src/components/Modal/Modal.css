@@ -1,0 +1,51 @@
+.modal {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0;
+  width: min(36rem, 92vw);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+/* Drawer variant: full height, pinned right. */
+.modal--drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  border-radius: 0;
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.modal__close {
+  font-size: 1.5rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+}
+
+.modal__close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.modal__body {
+  padding: var(--space-4);
+}
