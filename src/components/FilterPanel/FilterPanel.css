@@ -1,0 +1,49 @@
+.filter-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.filter-panel__group {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.filter-panel__group legend {
+  padding: 0 var(--space-1);
+  font-weight: 600;
+}
+
+.filter-panel__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.filter-panel__label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.filter-panel__select {
+  width: 100%;
+  padding: var(--space-2);
+  font: inherit;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-sm);
+}
+
+.filter-panel__clear {
+  justify-self: start;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  color: var(--color-accent);
+  background: none;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
