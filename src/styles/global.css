@@ -32,3 +32,49 @@ body {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.layout__header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.layout__header h1 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+/* Desktop: filters in a left column, results beside them. */
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: 16rem 1fr;
+    grid-template-areas:
+      'header header'
+      'filters results';
+    align-items: start;
+  }
+
+  .layout__header {
+    grid-area: header;
+  }
+
+  .layout__filters {
+    grid-area: filters;
+  }
+
+  .layout__results {
+    grid-area: results;
+  }
+}

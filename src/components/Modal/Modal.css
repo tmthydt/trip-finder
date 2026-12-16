@@ -18,6 +18,19 @@
   border-radius: 0;
 }
 
+/* Slide in only for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .modal--drawer[open] {
+    animation: drawer-in 200ms ease-out;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 .modal__header {
   display: flex;
   align-items: center;
