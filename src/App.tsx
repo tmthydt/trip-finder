@@ -6,6 +6,7 @@ import { SearchBox } from './components/SearchBox/SearchBox';
 import { FilterPanel } from './components/FilterPanel/FilterPanel';
 import { ResultCard } from './components/ResultCard/ResultCard';
 import { Modal } from './components/Modal/Modal';
+import { TripDetails } from './components/TripDetails/TripDetails';
 
 export function App() {
   const tripsState = useTrips();
@@ -68,7 +69,7 @@ export function App() {
         title={selected?.name ?? ''}
         variant="drawer"
       >
-        {selected && <p>{selected.summary}</p>}
+        {selected && <TripDetails trip={selected} />}
       </Modal>
     </div>
   );
