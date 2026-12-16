@@ -1,4 +1,6 @@
 import type { Trip } from '../../types';
+import { capitalize, formatUsd } from '../../lib/format';
+import './ResultCard.css';
 
 export interface ResultCardProps {
   trip: Trip;
@@ -13,10 +15,20 @@ export interface ResultCardProps {
  */
 export function ResultCard({ trip, onSelect }: ResultCardProps) {
   return (
-    <article>
-      <h3>{trip.name}</h3>
-      <button type="button" onClick={() => onSelect(trip)}>
+    <article className="result-card">
+      {/* h2: the page's h1 is the title, and each result is a top-level section of <main>. */}
+      <h2 className="result-card__name">{trip.name}</h2>
+      <p className="result-card__meta">
+        {capitalize(trip.activity)} · {trip.country}
+      </p>
+      <p className="result-card__meta">
+        {trip.days} days · Level {trip.level} of 5
+      </p>
+      <p className="result-card__price">From {formatUsd(trip.priceUsd)}</p>
+      <button type="button" className="result-card__button" onClick={() => onSelect(trip)}>
         View details
+        {/* Visually hidden, so every "View details" button has a unique name for screen readers. */}
+        <span className="visually-hidden"> for {trip.name}</span>
       </button>
     </article>
   );
