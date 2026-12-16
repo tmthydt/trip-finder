@@ -62,6 +62,14 @@ describe('filterTrips', () => {
     expect(ids(result)).toEqual(['a']);
   });
 
+  it('treats a max price of 0 as a real limit, not "no limit"', () => {
+    expect(filterTrips(trips, { ...emptyFilters, maxPrice: 0 })).toEqual([]);
+  });
+
+  it('returns an empty list when the query matches nothing', () => {
+    expect(filterTrips(trips, { ...emptyFilters, query: 'atlantis' })).toEqual([]);
+  });
+
   it('does not mutate the input array', () => {
     const copy = [...trips];
     filterTrips(trips, { ...emptyFilters, query: 'andes' });

@@ -12,6 +12,19 @@ import type { Trip, TripFilters } from '../types';
  * - never mutate the input array
  */
 export function filterTrips(trips: Trip[], filters: TripFilters): Trip[] {
-  void filters;
-  return trips;
+  const query = filters.query.trim().toLowerCase();
+
+  // Array.prototype.filter returns a new array, so the input is never mutated.
+  return trips.filter((trip) => {
+    if (query && !matchesQuery(trip, query)) return false;
+    if (filters.activities.length > 0 && !filters.activities.includes(trip.activity)) return false;
+    if (filters.regions.length > 0 && !filters.regions.includes(trip.region)) return false;
+    // `!== null`, not a truthiness check: a max price of 0 is a real limit.
+    if (filters.maxPrice !== null && trip.priceUsd > filters.maxPrice) return false;
+    return true;
+  });
+}
+
+function matchesQuery(trip: Trip, query: string): boolean {
+  return [trip.name, trip.country, trip.region].some((field) => field.toLowerCase().includes(query));
 }
