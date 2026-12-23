@@ -21,19 +21,10 @@ src/
   api/trips.ts          REST client (swap the base URL with VITE_API_URL)
   hooks/useTrips.ts     Loading / error / ready state as a typed union
   lib/filterTrips.ts    Pure filtering logic, test-driven
+  lib/format.ts         Price, date and label formatting (Intl)
   components/           One folder per component: .tsx, .css, .test.tsx
+                        (SearchBox, FilterPanel, ResultCard, TripDetails, Modal)
   styles/tokens.css     Design tokens (color, type, spacing)
   test/                 Test setup and the axe accessibility helper
 public/data/trips.json  Sample data (fictional trips)
 ```
-
-## Decisions
-
-Write 2–3 sentences for each before you share this repo. Interviewers read this section.
-
-- **Native `<dialog>` for the modal and drawer:** [why: focus trap, Escape, inert background for free]
-- **Filtering as a pure function:** [why: testable without rendering, reusable on a server]
-- **Discriminated union for request state:** [what bug it prevents]
-- **Tokens instead of raw CSS values:** [how this becomes a design system]
-- **Accessibility:** [labels, fieldsets, aria-live result count, axe in CI, what axe can't catch]
-- **What I would do next:** [server-side search, URL state, virtualized list, E2E tests with Playwright]
